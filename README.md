@@ -6,48 +6,100 @@
 | --- | --- |
 | [frontend-integration-docs](skills/frontend-integration-docs/README.md) | 把真实接口契约、业务流程和前端接入说明构建为一份可离线阅读的 HTML，支持字段搜索、示例切换和本地标注。 |
 
-## 发现和安装
+## 安装
 
-需要 Node.js 20+、npm 和 Git。使用有仓库读取权限的 GitHub 账号。在目标项目目录执行以下命令。
+仓库公开，无需登录 GitHub。请先安装 Node.js 20+、npm 和 Git。
 
-1. 查看仓库提供的 Skill。
+### 在终端选择工具
 
-   ```bash
-   npx skills add Ryn-Mic/skills --list
-   ```
-
-2. 选择项目级或全局安装。下面的命令把 Skill 安装到当前项目，供 Codex 使用。
+1. 在目标项目根目录运行以下命令。
 
    ```bash
-   npx skills add Ryn-Mic/skills --skill frontend-integration-docs --agent codex --project
+   npx skills add Ryn-Mic/skills --skill frontend-integration-docs --project
    ```
 
-   全局安装时把 `--project` 换成 `--global`。如果本机已经用软链接直接加载这个仓库的源码，请通过 Git 维护源码，避免在同一位置重复安装。
+2. 在工具列表中用方向键移动，按空格勾选一个或多个工具，按回车确认。
+3. 选择安装方式并确认。推荐使用软链接（Symlink）共享一份文件，环境不支持软链接时选复制（Copy）。
 
-3. 在 Codex 中输入 `$frontend-integration-docs`，说明目标功能、契约来源和输出位置。
+需要在多个项目中使用时，将 `--project` 换成 `--global`。若已用软链接直接加载本仓库的源码，请通过 Git 更新，避免在同一位置重复安装。
 
-## 验证构建
+### 直接指定工具
 
-项目级安装后，可以用随附的演示原稿生成页面。首次构建会将锁定的运行依赖安装到用户缓存，需能访问 npm 或已有相应的 npm 缓存。输出文件应保存在 Skill 安装目录之外。
+在编程助手内运行命令时，CLI 可能自动选择当前工具。用 `--agent` 可以明确指定目标，多个名称用空格分隔。下面的命令任选一条。
+
+**当前项目 · Claude Code**
 
 ```bash
-skill=.agents/skills/frontend-integration-docs
-node "$skill/scripts/build.mjs" "$skill/examples/provider-growth.md" -o ./provider-growth.html --strict
+npx skills add Ryn-Mic/skills --skill frontend-integration-docs --project --agent claude-code
 ```
 
-示例数据仅用于演示。生成的 HTML 包含原稿、契约和原稿路径，对外分享前请核对内容。
+**当前项目 · Cursor、Codex 和 Gemini CLI**
 
-## 管理项目安装
+```bash
+npx skills add Ryn-Mic/skills --skill frontend-integration-docs --project --agent cursor codex gemini-cli
+```
+
+**全局安装 · Claude Code 和 Cursor**
+
+```bash
+npx skills add Ryn-Mic/skills --skill frontend-integration-docs --global --agent claude-code cursor
+```
+
+**当前项目 · 所有受支持的工具**
+
+这会创建多个工具目录。保留星号外的引号，防止终端将它展开为文件名。
+
+```bash
+npx skills add Ryn-Mic/skills --skill frontend-integration-docs --project --agent '*'
+```
+
+### 常用工具名称
+
+| 工具 | `--agent` 参数 |
+| --- | --- |
+| Claude Code | `claude-code` |
+| Codex | `codex` |
+| Cursor | `cursor` |
+| Gemini CLI | `gemini-cli` |
+| GitHub Copilot | `github-copilot` |
+| Grok Build | `grok` |
+| OpenCode | `opencode` |
+| Pi | `pi` |
+| Trae | `trae` |
+
+[查看 CLI 支持的完整工具列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+## 使用与验证
+
+在所选工具中指定 `frontend-integration-docs`，说明功能、契约来源和输出位置。
+
+> 使用 frontend-integration-docs，根据订单查询接口的路由和请求、响应模型，生成前端联调文档，输出到 docs/order-query.md 和 docs/order-query.html。
+
+也可以用演示原稿验证安装。
+
+1. 运行 `npx skills list --project` 查看安装路径。全局安装用 `npx skills list --global`。
+2. 将下方的 `skill` 设为列表显示的路径。仅安装到 Claude Code 时，项目路径通常为 `.claude/skills/frontend-integration-docs`。
+
+   ```bash
+   skill=.agents/skills/frontend-integration-docs
+   node "$skill/scripts/build.mjs" "$skill/examples/provider-growth.md" -o ./provider-growth.html --strict
+   ```
+
+3. 看到「构建成功」后，打开当前目录的 `provider-growth.html`。
+
+首次构建会将锁定的运行依赖安装到用户缓存，需要能访问 npm 或已有相应缓存。请把输出文件放在 Skill 安装目录外。HTML 包含原稿、契约和原稿路径，分享前请核对内容。
+
+## 管理安装
 
 | 操作 | 命令 |
 | --- | --- |
-| 列出已安装项 | `npx skills list --project` |
-| 检查更新 | `npx skills check frontend-integration-docs --project` |
-| 更新指定 Skill | `npx skills update frontend-integration-docs --project` |
+| 查看仓库可用的 Skill | `npx skills add Ryn-Mic/skills --list` |
+| 检查项目更新 | `npx skills check frontend-integration-docs --project` |
+| 更新项目中的 Skill | `npx skills update frontend-integration-docs --project` |
 | 从项目锁文件恢复 | `npx skills install` |
-| 移除指定 Skill | `npx skills remove frontend-integration-docs --project --agent codex` |
+| 从项目移除该 Skill | `npx skills remove frontend-integration-docs --project` |
 
-项目级安装会生成 `skills-lock.json`，可随目标项目提交。全局安装的查看、检查和更新使用 `--global`。
+项目级安装会生成 `skills-lock.json`，可随目标项目提交。检查、更新或移除全局安装时，把 `--project` 换成 `--global`。
 
 ## 添加新 Skill
 
