@@ -1,0 +1,6 @@
+interface:
+  display_name: "Frontend Integration Docs"
+  short_description: "Project API analysis and offline integration guides"
+  default_prompt: "使用 $frontend-integration-docs，依据真实接口与业务证据按功能流程编写联调 Markdown，运行 scripts/build.mjs --strict 生成离线 HTML。成功即交付；失败只按脚本的文件、行号和错误码修正后重跑。不做模型自检、逐项核对统计或打开页面验收，不另跑 validate/test/check。遵守当前项目自己的文档保存约定。"
+policy:
+  allow_implicit_invocation: true

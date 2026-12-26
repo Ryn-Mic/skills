@@ -1,0 +1,22 @@
+{
+  "name": "frontend-integration-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-backed Markdown to offline interactive frontend integration documentation",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs examples/provider-growth.md",
+    "build": "node scripts/build.mjs examples/provider-growth.md -o examples/provider-growth.html --strict",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "check": "npm run validate && npm test && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.8",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": { "@playwright/test": "^1.56.1" }
+}

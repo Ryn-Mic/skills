@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Inventory reservation fixture
+  version: 1.0.0
+paths:
+  /inventory/{sku}:
+    get:
+      operationId: getInventory
+      summary: 查询可用库存
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: 库存快照
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Inventory'}
+  /reservations:
+    post:
+      operationId: reserveInventory
+      summary: 预留库存
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, quantity, version]
+              properties:
+                sku: {type: string}
+                quantity: {type: integer, minimum: 1, maximum: 10}
+                version: {type: integer}
+      responses:
+        '201':
+          description: 预留成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reservationId]
+                properties:
+                  reservationId: {type: string}
+        '409':
+          description: 版本冲突或库存不足
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Conflict'}
+components:
+  schemas:
+    Inventory:
+      type: object
+      required: [sku, available, version]
+      properties:
+        sku: {type: string}
+        available: {type: integer, minimum: 0}
+        version: {type: integer}
+    Conflict:
+      type: object
+      required: [code]
+      properties:
+        code: {type: string, enum: [VERSION_CONFLICT, INSUFFICIENT_STOCK]}

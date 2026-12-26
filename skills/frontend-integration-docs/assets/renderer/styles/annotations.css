@@ -1,0 +1,88 @@
+/* Reading actions remain accessible without covering headings or modal controls. */
+:root{--header-height:88px}
+html{scroll-padding-top:calc(var(--header-height) + 16px)}
+h1,h2,h3,h4,h5,h6,.api-card{scroll-margin-top:16px}
+.site-header{position:sticky;top:0;z-index:40;align-items:center;gap:12px;padding:10px 24px;background:color-mix(in srgb,var(--surface) 97%,transparent);backdrop-filter:blur(12px);border-radius:0}
+.site-header>div:first-child{flex:1 1 200px;min-width:0}
+.site-header .document-name{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-header .eyebrow{font-size:9px;margin:0 0 2px}
+.header-actions{gap:8px;align-items:center;max-width:100%}
+.header-group{display:inline-flex;align-items:center;gap:4px}
+.header-actions button,.header-actions select{font-size:12px;padding:5px 9px;min-height:30px;white-space:nowrap}
+.ghost-button{background:transparent;border-color:transparent;color:var(--muted)}
+.ghost-button:hover{color:var(--text);border-color:var(--border);background:var(--surface-soft)}
+.icon-button{display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;padding:0;color:var(--muted)}
+.icon-button:hover{color:var(--accent)}
+.toc{top:calc(var(--header-height) + 20px);max-height:calc(100vh - var(--header-height) - 40px)}
+.primary-button{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.primary-button:hover{background:var(--accent);color:var(--surface);filter:brightness(1.05)}
+.primary-button:disabled{background:var(--surface-soft);border-color:var(--border);color:var(--muted);opacity:.72}
+button:disabled{cursor:not-allowed;opacity:.5;filter:none}
+.annotation-storage-warning{font-size:11px;color:var(--auth-optional)}
+.annotatable-heading{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.heading-content{flex:0 1 auto;min-width:0}
+.annotation-button{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;padding:5px;border-color:transparent;background:transparent;color:var(--muted);border-radius:7px;vertical-align:middle;transition:opacity .15s,background .15s,color .15s,border-color .15s}
+.annotatable-heading>.annotation-button{opacity:.32}
+.annotatable-heading:hover>.annotation-button,.annotatable-heading>.annotation-button:focus-visible,.annotatable-heading>.annotation-button.has-annotation{opacity:1}
+.annotation-button:hover,.annotation-button.has-annotation{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--border))}
+.annotation-button svg{display:block;pointer-events:none}
+.annotation-indicator{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:8px;background:var(--accent);color:var(--surface);padding:0 3px;font:600 10px/15px var(--body);text-align:center}
+.api-entry{position:relative;margin:12px 0}
+.api-entry>.api-card{margin:0}
+.api-entry>.annotation-button{position:absolute;right:38px;opacity:.55;top:var(--summary-center,50%);transform:translateY(-50%)}
+.api-entry:hover>.annotation-button,.api-entry>.annotation-button:focus-visible,.api-entry>.annotation-button.has-annotation{opacity:1}
+.api-entry .api-summary{padding-right:78px}
+/* The summary, not the expanded card, determines the annotation button's center. */
+@supports (anchor-scope:--api-summary) and (top:anchor(center)) {
+  .api-entry{anchor-scope:--api-summary}
+  .api-entry .api-summary{anchor-name:--api-summary}
+  .api-entry>.annotation-button{position-anchor:--api-summary;top:anchor(center)}
+}
+.modal-actions{display:flex;align-items:center;gap:10px;flex:none}
+.modal-body{flex:1 1 auto;min-height:0;max-height:calc(100dvh - 150px);overflow-y:auto;touch-action:auto;overscroll-behavior-y:contain}
+/* Inner scrolling chains into the modal, never into the locked document. */
+.modal-body .schema-tree,.modal-body .raw-json{overscroll-behavior-y:auto}
+.annotation-caption{font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.annotation-location{font:12px/1.8 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.annotation-excerpt{margin:16px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface-soft)}
+.annotation-excerpt>summary{padding:10px 14px;font-size:12px;background:var(--surface)}
+.annotation-excerpt pre{max-height:240px;overscroll-behavior-y:auto}
+.annotation-input-label{display:block;margin:18px 0 8px;font-size:13px;font-weight:650}
+.annotation-input{display:block;width:100%;min-height:160px;max-height:55dvh;resize:vertical;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:14px/1.8 var(--body);tab-size:2}
+.annotation-template,.annotation-preview{min-height:230px;font:12px/1.8 var(--mono);white-space:pre;overflow:auto}
+.annotation-preview{background:var(--surface-soft)}
+.annotation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}
+.annotation-actions button{padding:7px 12px;font-size:13px}
+.annotation-error{font-size:13px;color:var(--error);margin:12px 0}
+.annotation-storage-notice{font-size:12px;color:var(--muted);margin:14px 0;line-height:1.8}
+.annotation-storage-notice.is-warning{color:var(--auth-optional)}
+.danger-button{color:var(--error)}
+.annotation-list-item{border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0}
+.annotation-list-item>strong{font-size:14px}
+.annotation-list-item>p{margin:8px 0}
+.annotation-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.85}
+.annotation-list-item .annotation-actions{margin:14px 0 0}
+.annotation-placeholder-help{border:1px solid var(--border);background:var(--surface-soft);padding:10px 16px;border-radius:8px;font-size:12px}
+.annotation-placeholder-help p{margin:7px 0}
+.annotation-include-source{display:flex;align-items:flex-start;gap:8px;margin:16px 0;font-size:13px}
+.annotation-include-source input{margin-top:5px;accent-color:var(--accent)}
+.annotation-highlight{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+.flow-loop{--node-color:var(--loop)}
+.flow-repeat-label{fill:var(--loop);font:600 11px var(--body)}
+.flow-edge-loop polyline{stroke:var(--loop);stroke-dasharray:6 4;stroke-width:1.8}
+.flow-edge-loop text{fill:var(--loop)}
+.flow-svg marker[id$="-loop"] path{fill:var(--loop)}
+.legend-loop{--legend:var(--loop)}
+@media(max-width:760px){
+  .site-header{display:flex;flex-wrap:nowrap;padding:8px 10px;gap:6px;margin-bottom:12px}
+  .site-header .site-brand{display:none}
+  .header-actions{width:100%;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;margin-top:0}
+  .header-actions::-webkit-scrollbar{display:none}
+  .header-group{gap:3px;flex-shrink:0}
+  .header-actions button,.header-actions select{font-size:11px;padding:4px 7px;min-height:28px}
+  .icon-button{width:28px;min-width:28px;padding:0}
+  .toc{top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 32px)}
+  .modal-actions{gap:6px}.annotatable-heading{gap:6px}
+  .annotation-input{padding:12px;font-size:13px}
+  .annotation-list-item{padding:14px}.api-entry>.annotation-button{right:34px}
+}

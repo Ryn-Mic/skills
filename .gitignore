@@ -1,0 +1,10 @@
+.DS_Store
+**/node_modules/
+**/test-results/
+**/playwright-report/
+
+# Local installation records and generated artifacts
+**/.global-install.json
+**/MANIFEST.sha256
+skills/*/verification/
+skills/*/examples/*.html
